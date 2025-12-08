@@ -5,6 +5,7 @@ import { Column as ColumnType, Task, Priority } from "@/lib/types"
 import { Column } from "./Column"
 import { AddTaskForm } from "./AddTaskForm"
 import { AddColumnForm } from "./AddColumnForm"
+import { EmptyBoardState } from "./EmptyBoardState"
 import { api } from "@/lib/api"
 import {
     DndContext,
@@ -267,20 +268,24 @@ export function Board() {
                 onDragOver={onDragOver}
             >
                 <div className="m-auto flex gap-4">
-                    <SortableContext items={columnsId}>
-                        {columns.map(col => (
-                            <Column
-                                key={col.id}
-                                column={col}
-                                tasks={tasks.filter(t => t.column_id === col.id)}
-                                onDeleteColumn={handleDeleteColumn}
-                                onUpdateColumn={(id) => { setEditingColumn(col); setColumnFormOpen(true); }}
-                                onDeleteTask={handleDeleteTask}
-                                onCreateTask={(cid) => { setTargetColumnId(cid); setEditingTask(null); setTaskFormOpen(true); }}
-                                onEditTask={(t) => { setEditingTask(t); setTargetColumnId(t.column_id); setTaskFormOpen(true); }}
-                            />
-                        ))}
-                    </SortableContext>
+                    {columns.length === 0 ? (
+                        <EmptyBoardState onAddColumn={() => { setEditingColumn(null); setColumnFormOpen(true) }} />
+                    ) : (
+                        <SortableContext items={columnsId}>
+                            {columns.map(col => (
+                                <Column
+                                    key={col.id}
+                                    column={col}
+                                    tasks={tasks.filter(t => t.column_id === col.id)}
+                                    onDeleteColumn={handleDeleteColumn}
+                                    onUpdateColumn={(id) => { setEditingColumn(col); setColumnFormOpen(true); }}
+                                    onDeleteTask={handleDeleteTask}
+                                    onCreateTask={(cid) => { setTargetColumnId(cid); setEditingTask(null); setTaskFormOpen(true); }}
+                                    onEditTask={(t) => { setEditingTask(t); setTargetColumnId(t.column_id); setTaskFormOpen(true); }}
+                                />
+                            ))}
+                        </SortableContext>
+                    )}
                 </div>
 
                 {typeof document !== 'undefined' && createPortal(
