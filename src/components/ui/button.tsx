@@ -1,11 +1,5 @@
 import * as React from "react"
-import { Slot } from "@radix-ui/react-slot" // We don't have radix installed, oops.
-// I will implement a standard button without Slot for simplicity or remove Slot.
-import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
-
-// Since I don't have class-variance-authority installed, I'll just use simple string logic or install it? 
-// The prompt didn't ask for it but shadcn uses it. I'll stick to simple cn().
 
 export interface ButtonProps
     extends React.ButtonHTMLAttributes<HTMLButtonElement> {

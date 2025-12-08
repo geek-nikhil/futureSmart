@@ -62,15 +62,15 @@ export function Column({
         <div
             ref={setNodeRef}
             style={style}
-            className="w-[350px] shrink-0 flex flex-col h-full max-h-full rounded-3xl bg-white dark:bg-slate-200 border-transparent p-6 shadow-sm"
+            className="w-[350px] shrink-0 flex flex-col h-full max-h-full rounded-3xl bg-white dark:bg-slate-300 border-transparent p-6 shadow-sm"
         >
             <div
                 {...attributes}
                 {...listeners}
                 className="flex items-center justify-between mb-4 cursor-grab active:cursor-grabbing p-2 rounded-md hover:bg-secondary/50 group"
             >
-                <div className="flex items-center gap-2 font-bold text-lg">
-                    <span className="bg-primary/10 px-2 py-1 rounded text-sm text-primary">{tasks.length}</span>
+                <div className="flex items-center gap-2 font-bold text-lg light:text-white dark:text-black">
+                    <span className="bg-primary/10 px-2 py-1 rounded text-sm light:text-white dark:text-white">{tasks.length}</span>
                     {column.title}
                 </div>
                 <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">

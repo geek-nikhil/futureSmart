@@ -252,7 +252,7 @@ export function Board() {
     }
 
     return (
-        <div className="m-auto flex min-h-screen w-full items-center overflow-x-auto overflow-y-hidden px-[40px] bg-blue-200 dark:bg-slate-400">
+        <div className="m-auto flex min-h-screen w-full items-center overflow-x-auto overflow-y-hidden px-[40px] bg-blue-200 dark:bg-transparent">
             <Button
                 className="fixed top-4 right-4 z-50 shadow-lg"
                 onClick={() => { setEditingColumn(null); setColumnFormOpen(true); }}
